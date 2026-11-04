@@ -1,6 +1,6 @@
 //Maya ASCII 2027 scene
 //Name: Room Replication_UV2.ma
-//Last modified: Wed, Oct 21, 2026 04:03:45 PM
+//Last modified: Tue, Oct 27, 2026 02:41:39 PM
 //Codeset: 1252
 file -rdi 1 -ns "CouchBase" -rfn "CouchBaseRN" -op "v=0;" -typ "mayaAscii" "C:/GETHUB/Essentials/DAGV1100and1200/Maya//scenes/CouchBase.ma";
 file -r -ns "CouchBase" -dr 1 -rfn "CouchBaseRN" -op "v=0;" -typ "mayaAscii" "C:/GETHUB/Essentials/DAGV1100and1200/Maya//scenes/CouchBase.ma";
@@ -16,23 +16,23 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Home v2009 (Build: 26200)";
-fileInfo "UUID" "0FEB6A43-41D5-CCAA-8D5E-0F8C2B20AEF8";
+fileInfo "UUID" "3C454FCE-426A-AC18-85AB-37AED4D42C8E";
 createNode transform -s -n "persp";
 	rename -uid "D79C9174-4269-30C0-A702-7E995EAB2EE3";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" -72.283589080382711 33.895066273293786 -38.689179391346002 ;
-	setAttr ".r" -type "double3" 159.25620385023228 -61.174267012417914 180 ;
-	setAttr ".rp" -type "double3" -1.1102230246251565e-16 4.4408920985006262e-16 0 ;
-	setAttr ".rpt" -type "double3" -1.0068729959506724e-14 -2.1748798442127615e-14 -2.0933069553194246e-14 ;
+	setAttr ".t" -type "double3" -26.983889238964075 17.906622781959214 -15.147916837543791 ;
+	setAttr ".r" -type "double3" 159.03025827890136 -53.131648832073971 -180 ;
+	setAttr ".rp" -type "double3" 3.5527136788005009e-15 -3.5527136788005009e-15 0 ;
+	setAttr ".rpt" -type "double3" -1.175196222332336e-14 -1.9874271308915926e-14 -1.7224481003187051e-14 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "11FFA1CB-45EF-E63E-CD44-EC8EF537CA92";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999979;
-	setAttr ".coi" 89.426030431507129;
+	setAttr ".coi" 37.740008303357278;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
-	setAttr ".tp" -type "double3" 0.98283739913689416 2.2212800753114168 1.6322409400668647 ;
+	setAttr ".tp" -type "double3" 1.2090579991149824 4.4004222310784122 5.9956046157939511 ;
 	setAttr ".hc" -type "string" "viewSet -p %camera";
 createNode transform -s -n "top";
 	rename -uid "F41B6541-4AC4-F7F1-45DE-B094F85EC6B1";
@@ -530831,7 +530831,7 @@ createNode mesh -n "polySurface64Shape" -p "polySurface64";
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
 createNode fosterParent -n "CouchBaseRNfosterParent1";
-	rename -uid "5E44B62B-45AD-C969-478C-B9BCA3DBEE5E";
+	rename -uid "586CFE00-4E64-3BEC-0FF8-998195B00E18";
 createNode transform -n "transform2" -p "CouchBaseRNfosterParent1";
 	rename -uid "746F2556-4D7C-E6C4-6135-E28776CEA002";
 	setAttr ".v" no;
@@ -530842,7 +530842,7 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "C4812E00-4045-498A-5434-469230BF3C40";
+	rename -uid "97A4E8AA-447C-B6ED-206A-D89B13BAF544";
 	setAttr -s 33 ".lnk";
 	setAttr -s 33 ".slnk";
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings1";
@@ -530852,16 +530852,16 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings1";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "BA0790B9-4D9B-BE28-907E-968236C763A5";
+	rename -uid "E1698493-4E90-8BF8-A928-8F9095FE2F6C";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "38D194D4-4B78-A5FD-EEAB-4BAA92A1CD57";
+	rename -uid "51573D0C-4B53-D5C1-AA7F-FB97B364ED48";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "BAAD139D-4B22-334B-DE98-43B9C228E360";
+	rename -uid "B383E900-4CFA-8E81-195E-68934AA5CD81";
 createNode displayLayer -n "defaultLayer";
 	rename -uid "E59AE11C-4D52-D62E-066A-D6B73FE56455";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "187886BE-4E5D-FACA-9722-2CB40D7BF8AA";
+	rename -uid "8A819862-4FB5-2ED5-DC4D-4FB92D3720F0";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "16444336-4DAB-8C78-763D-43AB17B795D2";
 	setAttr ".g" yes;
@@ -531010,52 +531010,6 @@ createNode reference -n "CouchBaseRN";
 		)
 		2 "CouchBase:groupParts1" "groupId" " 303"
 		2 "CouchBase:groupParts2" "groupId" " 304"
-		3 "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.instObjGroups.objectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId21.groupId" "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.instObjGroups.objectGroups[0].objectGroupId" 
-		""
-		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.instObjGroups.objectGroups[0].objectGrpColor" 
-		""
-		3 "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.compInstObjGroups.compObjectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId22.groupId" "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
-		""
-		3 "CouchBase:groupId21.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "CouchBase:groupId13.groupId" "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.instObjGroups.objectGroups[2].objectGroupId" 
-		""
-		3 "CouchBase:lambert1SG.memberWireframeColor" "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.instObjGroups.objectGroups[2].objectGrpColor" 
-		""
-		3 "CouchBase:groupId14.groupId" "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.compInstObjGroups.compObjectGroups[1].compObjectGroupId" 
-		""
-		3 "CouchBase:groupId15.groupId" "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.instObjGroups.objectGroups[2].objectGroupId" 
-		""
-		3 "CouchBase:lambert1SG.memberWireframeColor" "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.instObjGroups.objectGroups[2].objectGrpColor" 
-		""
-		3 "CouchBase:groupId16.groupId" "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.compInstObjGroups.compObjectGroups[1].compObjectGroupId" 
-		""
-		3 "CouchBase:groupId23.groupId" "CouchBase:groupParts1.groupId" ""
-		3 "CouchBase:polyUnite1.output" "CouchBase:groupParts1.inputGeometry" ""
-		3 "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.instObjGroups.objectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId19.groupId" "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.instObjGroups.objectGroups[0].objectGroupId" 
-		""
-		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.instObjGroups.objectGroups[0].objectGrpColor" 
-		""
-		3 "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.compInstObjGroups.compObjectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId20.groupId" "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
-		""
-		3 "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.instObjGroups.objectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId17.groupId" "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.instObjGroups.objectGroups[0].objectGroupId" 
-		""
-		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.instObjGroups.objectGroups[0].objectGrpColor" 
-		""
-		3 "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.compInstObjGroups.compObjectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId18.groupId" "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
-		""
-		3 "CouchBase:groupId18.message" ":initialShadingGroup.groupNodes" "-na"
 		3 "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[0]" 
 		"CouchBase:lambert1SG.dagSetMembers" "-na"
 		3 "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.compInstObjGroups.compObjectGroups[0]" 
@@ -531073,30 +531027,11 @@ createNode reference -n "CouchBaseRN";
 		"CouchBase:lambert1SG.dagSetMembers" "-na"
 		3 "CouchBase:groupId13.message" "CouchBase:lambert1SG.groupNodes" "-na"
 		3 "CouchBase:groupId14.message" "CouchBase:lambert1SG.groupNodes" "-na"
-		3 "|CouchBase:ThrowP3|CouchBase:transform4|CouchBase:ThrowP3Shape.instObjGroups.objectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId12.groupId" "|CouchBase:ThrowP3|CouchBase:transform4|CouchBase:ThrowP3Shape.instObjGroups.objectGroups[0].objectGroupId" 
+		3 "CouchBase:groupId15.groupId" "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.instObjGroups.objectGroups[2].objectGroupId" 
 		""
-		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:ThrowP3|CouchBase:transform4|CouchBase:ThrowP3Shape.instObjGroups.objectGroups[0].objectGrpColor" 
+		3 "CouchBase:lambert1SG.memberWireframeColor" "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.instObjGroups.objectGroups[2].objectGrpColor" 
 		""
-		3 "|CouchBase:ThrowP3|CouchBase:transform4|CouchBase:ThrowP3Shape.compInstObjGroups.compObjectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId7.groupId" "|CouchBase:ThrowP3|CouchBase:transform4|CouchBase:ThrowP3Shape.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
-		""
-		3 "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.instObjGroups.objectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId10.groupId" "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.instObjGroups.objectGroups[0].objectGroupId" 
-		""
-		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.instObjGroups.objectGroups[0].objectGrpColor" 
-		""
-		3 "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.compInstObjGroups.compObjectGroups[2]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId11.groupId" "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.compInstObjGroups.compObjectGroups[2].compObjectGroupId" 
-		""
-		3 "CouchBase:groupId20.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "CouchBase:groupId9.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "CouchBase:groupId10.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "CouchBase:groupParts2.outputGeometry" "CouchBase:transformGeometry1.inputGeometry" 
+		3 "CouchBase:groupId16.groupId" "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.compInstObjGroups.compObjectGroups[1].compObjectGroupId" 
 		""
 		3 "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.outMesh" 
 		"CouchBase:polyUnite1.inputPoly[0]" ""
@@ -531130,9 +531065,62 @@ createNode reference -n "CouchBaseRN";
 		"CouchBase:polyUnite1.inputMat[6]" ""
 		3 "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.worldMatrix" 
 		"CouchBase:polyUnite1.inputMat[7]" ""
+		3 "CouchBase:groupId8.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "CouchBase:groupId11.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "CouchBase:groupId21.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.instObjGroups.objectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId10.groupId" "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.instObjGroups.objectGroups[0].objectGroupId" 
+		""
+		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.instObjGroups.objectGroups[0].objectGrpColor" 
+		""
+		3 "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.compInstObjGroups.compObjectGroups[2]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId11.groupId" "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.compInstObjGroups.compObjectGroups[2].compObjectGroupId" 
+		""
+		3 "CouchBase:groupId9.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "CouchBase:groupParts2.outputGeometry" "CouchBase:transformGeometry1.inputGeometry" 
+		""
+		3 "CouchBase:groupId18.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "CouchBase:groupId23.groupId" "CouchBase:groupParts1.groupId" ""
+		3 "CouchBase:polyUnite1.output" "CouchBase:groupParts1.inputGeometry" ""
+		3 "CouchBase:groupId12.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "CouchBase:groupId24.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.instObjGroups.objectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId17.groupId" "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.instObjGroups.objectGroups[0].objectGroupId" 
+		""
+		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.instObjGroups.objectGroups[0].objectGrpColor" 
+		""
+		3 "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.compInstObjGroups.compObjectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId18.groupId" "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
+		""
+		3 "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.instObjGroups.objectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId21.groupId" "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.instObjGroups.objectGroups[0].objectGroupId" 
+		""
+		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.instObjGroups.objectGroups[0].objectGrpColor" 
+		""
+		3 "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.compInstObjGroups.compObjectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId22.groupId" "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
+		""
+		3 "CouchBase:groupId19.message" ":initialShadingGroup.groupNodes" "-na"
 		3 "CouchBase:groupParts1.outputGeometry" "CouchBase:groupParts2.inputGeometry" 
 		""
 		3 "CouchBase:groupId24.groupId" "CouchBase:groupParts2.groupId" ""
+		3 "|CouchBase:ThrowP3|CouchBase:transform4|CouchBase:ThrowP3Shape.instObjGroups.objectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId12.groupId" "|CouchBase:ThrowP3|CouchBase:transform4|CouchBase:ThrowP3Shape.instObjGroups.objectGroups[0].objectGroupId" 
+		""
+		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:ThrowP3|CouchBase:transform4|CouchBase:ThrowP3Shape.instObjGroups.objectGroups[0].objectGrpColor" 
+		""
+		3 "|CouchBase:ThrowP3|CouchBase:transform4|CouchBase:ThrowP3Shape.compInstObjGroups.compObjectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId7.groupId" "|CouchBase:ThrowP3|CouchBase:transform4|CouchBase:ThrowP3Shape.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
+		""
+		3 "CouchBase:groupId10.message" ":initialShadingGroup.groupNodes" "-na"
 		3 "CouchBase:transformGeometry1.outputGeometry" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.inMesh" 
 		""
 		3 "CouchBase:groupId23.groupId" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[0].objectGroupId" 
@@ -531147,12 +531135,25 @@ createNode reference -n "CouchBaseRN";
 		""
 		3 "CouchBase:groupId25.groupId" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
 		""
-		3 "CouchBase:groupId8.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "CouchBase:groupId19.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "CouchBase:groupId22.message" ":initialShadingGroup.groupNodes" "-na"
 		3 "CouchBase:groupId17.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "CouchBase:groupId24.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "CouchBase:groupId11.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.instObjGroups.objectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId19.groupId" "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.instObjGroups.objectGroups[0].objectGroupId" 
+		""
+		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.instObjGroups.objectGroups[0].objectGrpColor" 
+		""
+		3 "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.compInstObjGroups.compObjectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId20.groupId" "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
+		""
+		3 "CouchBase:groupId13.groupId" "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.instObjGroups.objectGroups[2].objectGroupId" 
+		""
+		3 "CouchBase:lambert1SG.memberWireframeColor" "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.instObjGroups.objectGroups[2].objectGrpColor" 
+		""
+		3 "CouchBase:groupId14.groupId" "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.compInstObjGroups.compObjectGroups[1].compObjectGroupId" 
+		""
+		3 "CouchBase:groupId22.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "CouchBase:groupId20.message" ":initialShadingGroup.groupNodes" "-na"
 		3 "|CouchBase:ThrowP1|CouchBase:transform5|CouchBase:ThrowP1Shape.instObjGroups.objectGroups[0]" 
 		":initialShadingGroup.dagSetMembers" "-na"
 		3 "CouchBase:groupId8.groupId" "|CouchBase:ThrowP1|CouchBase:transform5|CouchBase:ThrowP1Shape.instObjGroups.objectGroups[0].objectGroupId" 
@@ -531163,7 +531164,6 @@ createNode reference -n "CouchBaseRN";
 		":initialShadingGroup.dagSetMembers" "-na"
 		3 "CouchBase:groupId9.groupId" "|CouchBase:ThrowP1|CouchBase:transform5|CouchBase:ThrowP1Shape.compInstObjGroups.compObjectGroups[1].compObjectGroupId" 
 		""
-		3 "CouchBase:groupId12.message" ":initialShadingGroup.groupNodes" "-na"
 		5 3 "CouchBaseRN" "CouchBase:lambert1SG.memberWireframeColor" "CouchBaseRN.placeHolderList[1]" 
 		"CouchBase:CouchBaseShape.iog.og[2].gco"
 		5 4 "CouchBaseRN" "CouchBase:lambert1SG.dagSetMembers" "CouchBaseRN.placeHolderList[2]" 
