@@ -1,13 +1,13 @@
 //Maya ASCII 2027 scene
 //Name: Room Replication_UV2.ma
-//Last modified: Tue, Nov 03, 2026 05:48:05 PM
+//Last modified: Wed, Nov 04, 2026 10:24:52 AM
 //Codeset: 1252
 file -rdi 1 -ns "CouchBase" -rfn "CouchBaseRN" -op "v=0;" -typ "mayaAscii" "C:/GETHUB/Essentials/DAGV1100and1200/Maya//scenes/CouchBase.ma";
 file -r -ns "CouchBase" -dr 1 -rfn "CouchBaseRN" -op "v=0;" -typ "mayaAscii" "C:/GETHUB/Essentials/DAGV1100and1200/Maya//scenes/CouchBase.ma";
 requires maya "2027";
 requires "stereoCamera" "10.0";
 requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" -nodeType "aiSkyDomeLight"
-		 -nodeType "aiImagerDenoiserOidn" "mtoa" "5.6.2";
+		 -nodeType "aiAreaLight" -nodeType "aiImagerDenoiserOidn" "mtoa" "5.6.2";
 requires -nodeType "UsdDefaultSettings" -dataType "pxrUsdStageData" "mayaUsdPlugin" "0.37.0";
 requires "stereoCamera" "10.0";
 currentUnit -l centimeter -a degree -t film;
@@ -16,23 +16,23 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Home v2009 (Build: 26200)";
-fileInfo "UUID" "F6DFA84B-407E-268B-2648-B19CE3B236C4";
+fileInfo "UUID" "0C12C941-4425-1765-01B8-0E8BCFA596F2";
 createNode transform -s -n "persp";
 	rename -uid "D79C9174-4269-30C0-A702-7E995EAB2EE3";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" -35.229647275836101 18.92315164335271 -41.04309316840245 ;
-	setAttr ".r" -type "double3" 172.23782284946401 -39.191061173730745 179.99999999999997 ;
-	setAttr ".rp" -type "double3" 3.5527136788005009e-15 -5.3290705182007514e-15 7.1054273576010019e-15 ;
-	setAttr ".rpt" -type "double3" -2.0962565117878398e-14 -1.6036801237857153e-14 -2.5399544211246207e-14 ;
+	setAttr ".t" -type "double3" -47.287262274037097 31.305419435562332 -31.334135188804538 ;
+	setAttr ".r" -type "double3" 157.82611082565529 -55.50992726168861 180 ;
+	setAttr ".rp" -type "double3" 3.5527136788005009e-15 2.6645352591003757e-15 0 ;
+	setAttr ".rpt" -type "double3" -1.198715222742236e-14 -2.3841642707860418e-14 -1.3231847566944194e-14 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "11FFA1CB-45EF-E63E-CD44-EC8EF537CA92";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999979;
-	setAttr ".coi" 74.473519771137973;
+	setAttr ".coi" 64.029493472532138;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
-	setAttr ".tp" -type "double3" 11.399590309147541 8.8646450633801486 16.148215565756182 ;
+	setAttr ".tp" -type "double3" 1.5843301367521434 7.1394842063101649 2.2419137758713212 ;
 	setAttr ".hc" -type "string" "viewSet -p %camera";
 createNode transform -s -n "top";
 	rename -uid "F41B6541-4AC4-F7F1-45DE-B094F85EC6B1";
@@ -527163,10 +527163,10 @@ createNode transform -n "aiSkyDomeLight1";
 createNode aiSkyDomeLight -n "aiSkyDomeLightShape1" -p "aiSkyDomeLight1";
 	rename -uid "C828BFC8-4ABB-ECB4-30F1-DBBD99E0D623";
 	setAttr -k off ".v";
-	setAttr ".sc" -type "float3" 1 0.72169542 0.39700001 ;
-	setAttr ".ai_exposure" 0.90909093618392944;
+	setAttr ".intensity" 2.692307710647583;
+	setAttr ".ai_exposure" -2;
 	setAttr ".ai_use_color_temperature" yes;
-	setAttr ".ai_color_temperature" 3834.355712890625;
+	setAttr ".ai_color_temperature" 5723.92626953125;
 createNode transform -n "polySurface61";
 	rename -uid "49274F6B-4609-C48D-6492-73826D2014FA";
 	setAttr ".rp" -type "double3" 7.0090541196083214 5.6566293721274823 -0.60228180885314986 ;
@@ -530830,8 +530830,80 @@ createNode mesh -n "polySurface64Shape" -p "polySurface64";
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "directionalLight1";
+	rename -uid "D61D34AD-4E5B-3782-740A-C7BCB59BE6A7";
+	setAttr ".t" -type "double3" 9.681524810028014 22.442062298802067 -13.301186556042378 ;
+createNode directionalLight -n "directionalLightShape1" -p "directionalLight1";
+	rename -uid "99C651AA-4CDD-45DE-D4D5-56B936B07AF5";
+	setAttr -k off ".v";
+	setAttr ".cl" -type "float3" 1 0.98800015 0.97399998 ;
+	setAttr ".in" 0.77380955219268799;
+	setAttr ".urs" no;
+createNode transform -n "camera1";
+	rename -uid "772B22DE-41ED-B4FF-B4B4-8EB339925761";
+	setAttr ".t" -type "double3" -45.191496018190144 18.368542623680923 -3.9069964640152754 ;
+	setAttr ".r" -type "double3" -11.399999999954764 267.59999999997609 0 ;
+createNode camera -n "cameraShape1" -p "camera1";
+	rename -uid "B39BE8DE-45AC-4E85-70E1-6CB3D178B7BC";
+	setAttr -k off ".v";
+	setAttr ".rnd" no;
+	setAttr ".cap" -type "double2" 1.41732 0.94488 ;
+	setAttr ".ff" 0;
+	setAttr ".coi" 41.046315288707156;
+	setAttr ".ow" 30;
+	setAttr ".imn" -type "string" "camera1";
+	setAttr ".den" -type "string" "camera1_depth";
+	setAttr ".man" -type "string" "camera1_mask";
+createNode transform -n "aiAreaLight1";
+	rename -uid "132A528F-4A78-1C81-1E55-329FBD9730F3";
+	setAttr ".t" -type "double3" -0.60772856909847961 15.444966117434564 2.046773502149422 ;
+	setAttr ".r" -type "double3" -20.746932344591382 217.89256678455459 -6.9884788708353733 ;
+	setAttr ".s" -type "double3" 5.3017466261839585 3.8456751803475755 1.5737617783375373 ;
+createNode aiAreaLight -n "aiAreaLightShape1" -p "aiAreaLight1";
+	rename -uid "0C37FBD6-4343-C4C5-7A23-B3A7217DAEF9";
+	addAttr -ci true -h true -sn "aal" -ln "attributeAliasList" -dt "attributeAlias";
+	setAttr -k off ".v";
+	setAttr ".csh" no;
+	setAttr ".rcsh" no;
+	setAttr ".intensity" 1.923076868057251;
+	setAttr ".ai_exposure" 1.8181818723678589;
+	setAttr ".ai_translator" -type "string" "quad";
+	setAttr ".aal" -type "attributeAlias" 4 "exposure" "aiExposure" "normalize" "aiNormalize" ;
+createNode transform -n "Evening_Light";
+	rename -uid "1276ED12-498A-02AF-4B87-529AB2DEC099";
+	setAttr ".t" -type "double3" -4.6707933025919521 11.245956865894577 -3.6884031488875513 ;
+	setAttr ".r" -type "double3" 193.97444687091323 22.107026488607467 0.15849537023849686 ;
+	setAttr ".s" -type "double3" 3.3782128857753886 3.3782128857753886 1 ;
+createNode aiAreaLight -n "Evening_LightShape" -p "Evening_Light";
+	rename -uid "4730B63B-4163-F292-9A00-E9A5777F7643";
+	addAttr -ci true -h true -sn "aal" -ln "attributeAliasList" -dt "attributeAlias";
+	setAttr -k off ".v";
+	setAttr ".csh" no;
+	setAttr ".rcsh" no;
+	setAttr ".sc" -type "float3" 0.61500001 0.39643636 0.20909999 ;
+	setAttr ".intensity" 4.230769157409668;
+	setAttr ".ai_exposure" 3.051948070526123;
+	setAttr ".ai_translator" -type "string" "quad";
+	setAttr ".aal" -type "attributeAlias" 4 "exposure" "aiExposure" "normalize" "aiNormalize" ;
+createNode transform -n "aiAreaLight2";
+	rename -uid "03DF976A-47D0-D528-AB88-D3AC71AF5A89";
+	setAttr ".t" -type "double3" -4.8615301982370784 3.6874076281717336 9.3489517914056108 ;
+	setAttr ".r" -type "double3" 0 183.80152664843334 0 ;
+createNode aiAreaLight -n "aiAreaLightShape2" -p "aiAreaLight2";
+	rename -uid "D8FAF1D2-42E3-1484-58BE-7CB36E6AD2C2";
+	addAttr -ci true -h true -sn "aal" -ln "attributeAliasList" -dt "attributeAlias";
+	setAttr -k off ".v";
+	setAttr ".csh" no;
+	setAttr ".rcsh" no;
+	setAttr ".sc" -type "float3" 0.56300002 0.24200149 0.072064012 ;
+	setAttr ".intensity" 9.4871797561645508;
+	setAttr ".shc" -type "float3" 0.153 0.045239903 0.019584002 ;
+	setAttr ".ai_exposure" 1.948051929473877;
+	setAttr ".ai_shadow_color" -type "float3" 0.153 0.045239903 0.019584002 ;
+	setAttr ".ai_translator" -type "string" "quad";
+	setAttr ".aal" -type "attributeAlias" 4 "exposure" "aiExposure" "normalize" "aiNormalize" ;
 createNode fosterParent -n "CouchBaseRNfosterParent1";
-	rename -uid "14F075A1-49A2-401D-756A-02A73F9A3D34";
+	rename -uid "221B08CC-4AFD-B0DE-17A2-89952C2CB7D3";
 createNode transform -n "transform2" -p "CouchBaseRNfosterParent1";
 	rename -uid "746F2556-4D7C-E6C4-6135-E28776CEA002";
 	setAttr ".v" no;
@@ -530842,7 +530914,7 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "743F9847-414D-4696-2C3B-BF88F993D674";
+	rename -uid "165C0ED2-4960-4373-2D73-E199E26C10A5";
 	setAttr -s 35 ".lnk";
 	setAttr -s 35 ".slnk";
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings1";
@@ -530852,16 +530924,16 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings1";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "5F07EA3A-4F3F-3E13-D58F-78AA62F2DE4A";
+	rename -uid "39A099D3-4F3C-E5DC-427C-599680202FF7";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "67152D1C-433A-8180-9ADB-83A8E8D09A51";
+	rename -uid "7623E8AB-462B-B9D7-4703-06BAEB9EBD48";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "F79B5724-4BC2-58E9-A6E6-D993DAA29D89";
+	rename -uid "491DCD05-406B-5511-8ADF-CF8F8822B7B4";
 createNode displayLayer -n "defaultLayer";
 	rename -uid "E59AE11C-4D52-D62E-066A-D6B73FE56455";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "0B5C1370-43DE-6319-A725-D083B848AA93";
+	rename -uid "B2258AB0-4B04-AF33-80AF-2B82ED7B666A";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "16444336-4DAB-8C78-763D-43AB17B795D2";
 	setAttr ".g" yes;
@@ -530879,7 +530951,7 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 16384\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n"
 		+ "            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n"
 		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
-		+ "\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 1\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 16384\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n"
+		+ "\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|camera1\" \n            -useInteractiveMode 0\n            -displayLights \"active\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 1\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 16384\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n"
 		+ "            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n"
 		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1018\n            -height 684\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
 		+ "        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"ToggledOutliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"ToggledOutliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -showShapes 1\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 1\n            -showReferenceMembers 1\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n            -autoExpand 0\n            -showDagOnly 1\n"
@@ -530909,8 +530981,8 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "                -interactiveBackFaceCull 0\n                -sortTransparent 1\n                -controllers 1\n                -nurbsCurves 1\n                -nurbsSurfaces 1\n                -polymeshes 1\n                -subdivSurfaces 1\n                -planes 1\n                -lights 1\n                -cameras 1\n                -controlVertices 1\n                -hulls 1\n                -grid 1\n                -imagePlane 1\n                -joints 1\n                -ikHandles 1\n                -deformers 1\n                -dynamics 1\n                -particleInstancers 1\n                -fluids 1\n                -hairSystems 1\n                -follicles 1\n                -nCloths 1\n                -nParticles 1\n                -nRigids 1\n                -dynamicConstraints 1\n                -locators 1\n                -manipulators 1\n                -pluginShapes 1\n                -dimensions 1\n                -handles 1\n                -pivots 1\n                -textures 1\n                -strokes 1\n                -motionTrails 1\n"
 		+ "                -clipGhosts 1\n                -bluePencil 1\n                -greasePencils 0\n                -shadows 0\n                -captureSequenceNumber -1\n                -width 0\n                -height 0\n                -sceneRenderFilter 0\n                -displayMode \"centerEye\" \n                -viewColor 0 0 0 1 \n                -useCustomBackground 1\n                $editorName;\n            stereoCameraView -e -viewSelected 0 $editorName;\n            stereoCameraView -e \n                -pluginObjects \"gpuCacheDisplayFilter\" 1 \n                -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n                $editorName; };\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"\"\n\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n"
 		+ "\t\t\t\t-removeAllPanels\n\t\t\t\t-ap false\n\t\t\t\t\t(localizedPanelLabel(\"Persp View\")) \n\t\t\t\t\t\"modelPanel\"\n"
-		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1018\\n    -height 684\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
-		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1018\\n    -height 684\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -camera \\\"|camera1\\\" \\n    -useInteractiveMode 0\\n    -displayLights \\\"active\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1018\\n    -height 684\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -camera \\\"|camera1\\\" \\n    -useInteractiveMode 0\\n    -displayLights \\\"active\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1018\\n    -height 684\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
 		+ "\t\t\t\t$configName;\n\n            setNamedPanelLayout (localizedPanelLabel(\"Current Layout\"));\n        }\n\n        panelHistory -e -clear mainPanelHistory;\n        sceneUIReplacement -clear;\n\t}\n\n\ngrid -spacing 5 -size 12 -divisions 5 -displayAxes yes -displayGridLines yes -displayDivisionLines yes -displayPerspectiveLabels no -displayOrthographicLabels no -displayAxesBold yes -perspectiveLabelPosition axis -orthographicLabelPosition edge;\nviewManip -drawCompass 0 -compassAngle 0 -frontParameters \"\" -homeParameters \"\" -selectionLockParameters \"\";\n}\n");
 	setAttr ".st" 3;
 createNode script -n "sceneConfigurationScriptNode";
@@ -531010,32 +531082,39 @@ createNode reference -n "CouchBaseRN";
 		)
 		2 "CouchBase:groupParts1" "groupId" " 303"
 		2 "CouchBase:groupParts2" "groupId" " 304"
-		3 "CouchBase:transformGeometry1.outputGeometry" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.inMesh" 
-		""
-		3 "CouchBase:groupId23.groupId" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[0].objectGroupId" 
-		""
-		3 "CouchBase:lambert1SG.memberWireframeColor" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[0].objectGrpColor" 
-		""
-		3 "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[1]" 
+		3 "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.instObjGroups.objectGroups[0]" 
 		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId24.groupId" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[1].objectGroupId" 
+		3 "CouchBase:groupId10.groupId" "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.instObjGroups.objectGroups[0].objectGroupId" 
 		""
-		3 ":initialShadingGroup.memberWireframeColor" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[1].objectGrpColor" 
+		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.instObjGroups.objectGroups[0].objectGrpColor" 
 		""
-		3 "CouchBase:groupId25.groupId" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
+		3 "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.compInstObjGroups.compObjectGroups[2]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId11.groupId" "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.compInstObjGroups.compObjectGroups[2].compObjectGroupId" 
 		""
-		3 "CouchBase:groupId23.groupId" "CouchBase:groupParts1.groupId" ""
-		3 "CouchBase:polyUnite1.output" "CouchBase:groupParts1.inputGeometry" ""
 		3 "CouchBase:groupId8.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.instObjGroups.objectGroups[0]" 
+		3 "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.instObjGroups.objectGroups[0]" 
 		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId21.groupId" "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.instObjGroups.objectGroups[0].objectGroupId" 
+		3 "CouchBase:groupId19.groupId" "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.instObjGroups.objectGroups[0].objectGroupId" 
 		""
-		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.instObjGroups.objectGroups[0].objectGrpColor" 
+		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.instObjGroups.objectGroups[0].objectGrpColor" 
 		""
-		3 "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.compInstObjGroups.compObjectGroups[0]" 
+		3 "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.compInstObjGroups.compObjectGroups[0]" 
 		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId22.groupId" "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
+		3 "CouchBase:groupId20.groupId" "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
+		""
+		3 "CouchBase:groupId18.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "CouchBase:groupId21.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "CouchBase:groupId20.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.instObjGroups.objectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId17.groupId" "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.instObjGroups.objectGroups[0].objectGroupId" 
+		""
+		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.instObjGroups.objectGroups[0].objectGrpColor" 
+		""
+		3 "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.compInstObjGroups.compObjectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId18.groupId" "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
 		""
 		3 "|CouchBase:ThrowP3|CouchBase:transform4|CouchBase:ThrowP3Shape.instObjGroups.objectGroups[0]" 
 		":initialShadingGroup.dagSetMembers" "-na"
@@ -531047,64 +531126,16 @@ createNode reference -n "CouchBaseRN";
 		":initialShadingGroup.dagSetMembers" "-na"
 		3 "CouchBase:groupId7.groupId" "|CouchBase:ThrowP3|CouchBase:transform4|CouchBase:ThrowP3Shape.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
 		""
-		3 "CouchBase:groupId17.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "CouchBase:groupId11.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.instObjGroups.objectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId10.groupId" "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.instObjGroups.objectGroups[0].objectGroupId" 
-		""
-		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.instObjGroups.objectGroups[0].objectGrpColor" 
-		""
-		3 "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.compInstObjGroups.compObjectGroups[2]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId11.groupId" "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.compInstObjGroups.compObjectGroups[2].compObjectGroupId" 
-		""
 		3 "CouchBase:groupId15.groupId" "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.instObjGroups.objectGroups[2].objectGroupId" 
 		""
 		3 "CouchBase:lambert1SG.memberWireframeColor" "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.instObjGroups.objectGroups[2].objectGrpColor" 
 		""
 		3 "CouchBase:groupId16.groupId" "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.compInstObjGroups.compObjectGroups[1].compObjectGroupId" 
 		""
-		3 "|CouchBase:ThrowP1|CouchBase:transform5|CouchBase:ThrowP1Shape.instObjGroups.objectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId8.groupId" "|CouchBase:ThrowP1|CouchBase:transform5|CouchBase:ThrowP1Shape.instObjGroups.objectGroups[0].objectGroupId" 
+		3 "CouchBase:groupId22.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "CouchBase:groupParts2.outputGeometry" "CouchBase:transformGeometry1.inputGeometry" 
 		""
-		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:ThrowP1|CouchBase:transform5|CouchBase:ThrowP1Shape.instObjGroups.objectGroups[0].objectGrpColor" 
-		""
-		3 "|CouchBase:ThrowP1|CouchBase:transform5|CouchBase:ThrowP1Shape.compInstObjGroups.compObjectGroups[1]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId9.groupId" "|CouchBase:ThrowP1|CouchBase:transform5|CouchBase:ThrowP1Shape.compInstObjGroups.compObjectGroups[1].compObjectGroupId" 
-		""
-		3 "CouchBase:groupId10.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "CouchBase:groupId21.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.instObjGroups.objectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId17.groupId" "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.instObjGroups.objectGroups[0].objectGroupId" 
-		""
-		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.instObjGroups.objectGroups[0].objectGrpColor" 
-		""
-		3 "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.compInstObjGroups.compObjectGroups[0]" 
-		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId18.groupId" "|CouchBase:Pillow3|CouchBase:transform6|CouchBase:PillowShape3.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
-		""
-		3 "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[0]" 
-		"CouchBase:lambert1SG.dagSetMembers" "-na"
-		3 "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.compInstObjGroups.compObjectGroups[0]" 
-		"CouchBase:lambert1SG.dagSetMembers" "-na"
-		3 "CouchBase:groupId23.message" "CouchBase:lambert1SG.groupNodes" "-na"
-		3 "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.instObjGroups.objectGroups[2]" 
-		"CouchBase:lambert1SG.dagSetMembers" "-na"
-		3 "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.compInstObjGroups.compObjectGroups[1]" 
-		"CouchBase:lambert1SG.dagSetMembers" "-na"
-		3 "CouchBase:groupId15.message" "CouchBase:lambert1SG.groupNodes" "-na"
-		3 "CouchBase:groupId16.message" "CouchBase:lambert1SG.groupNodes" "-na"
-		3 "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.instObjGroups.objectGroups[2]" 
-		"CouchBase:lambert1SG.dagSetMembers" "-na"
-		3 "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.compInstObjGroups.compObjectGroups[1]" 
-		"CouchBase:lambert1SG.dagSetMembers" "-na"
-		3 "CouchBase:groupId13.message" "CouchBase:lambert1SG.groupNodes" "-na"
-		3 "CouchBase:groupId14.message" "CouchBase:lambert1SG.groupNodes" "-na"
-		3 "CouchBase:groupId20.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "CouchBase:groupId19.message" ":initialShadingGroup.groupNodes" "-na"
 		3 "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.outMesh" 
 		"CouchBase:polyUnite1.inputPoly[0]" ""
 		3 "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.outMesh" 
@@ -531137,23 +531168,64 @@ createNode reference -n "CouchBaseRN";
 		"CouchBase:polyUnite1.inputMat[6]" ""
 		3 "|CouchBase:ThrowP2|CouchBase:transform1|CouchBase:ThrowP2Shape.worldMatrix" 
 		"CouchBase:polyUnite1.inputMat[7]" ""
-		3 "CouchBase:groupId18.message" ":initialShadingGroup.groupNodes" "-na"
 		3 "CouchBase:groupId9.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.instObjGroups.objectGroups[0]" 
+		3 "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[0]" 
+		"CouchBase:lambert1SG.dagSetMembers" "-na"
+		3 "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.compInstObjGroups.compObjectGroups[0]" 
+		"CouchBase:lambert1SG.dagSetMembers" "-na"
+		3 "CouchBase:groupId23.message" "CouchBase:lambert1SG.groupNodes" "-na"
+		3 "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.instObjGroups.objectGroups[2]" 
+		"CouchBase:lambert1SG.dagSetMembers" "-na"
+		3 "|CouchBase:CouchBase|CouchBase:transform7|CouchBase:CouchBaseShape.compInstObjGroups.compObjectGroups[1]" 
+		"CouchBase:lambert1SG.dagSetMembers" "-na"
+		3 "CouchBase:groupId15.message" "CouchBase:lambert1SG.groupNodes" "-na"
+		3 "CouchBase:groupId16.message" "CouchBase:lambert1SG.groupNodes" "-na"
+		3 "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.instObjGroups.objectGroups[2]" 
+		"CouchBase:lambert1SG.dagSetMembers" "-na"
+		3 "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.compInstObjGroups.compObjectGroups[1]" 
+		"CouchBase:lambert1SG.dagSetMembers" "-na"
+		3 "CouchBase:groupId13.message" "CouchBase:lambert1SG.groupNodes" "-na"
+		3 "CouchBase:groupId14.message" "CouchBase:lambert1SG.groupNodes" "-na"
+		3 "CouchBase:transformGeometry1.outputGeometry" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.inMesh" 
+		""
+		3 "CouchBase:groupId23.groupId" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[0].objectGroupId" 
+		""
+		3 "CouchBase:lambert1SG.memberWireframeColor" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[0].objectGrpColor" 
+		""
+		3 "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[1]" 
 		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId19.groupId" "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.instObjGroups.objectGroups[0].objectGroupId" 
+		3 "CouchBase:groupId24.groupId" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[1].objectGroupId" 
 		""
-		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.instObjGroups.objectGroups[0].objectGrpColor" 
+		3 ":initialShadingGroup.memberWireframeColor" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.instObjGroups.objectGroups[1].objectGrpColor" 
 		""
-		3 "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.compInstObjGroups.compObjectGroups[0]" 
+		3 "CouchBase:groupId25.groupId" "|CouchBaseRNfosterParent1|transform2|CouchBase:CouchTop1Shape.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
+		""
+		3 "|CouchBase:ThrowP1|CouchBase:transform5|CouchBase:ThrowP1Shape.instObjGroups.objectGroups[0]" 
 		":initialShadingGroup.dagSetMembers" "-na"
-		3 "CouchBase:groupId20.groupId" "|CouchBase:Pillow1|CouchBase:transform3|CouchBase:PillowShape1.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
+		3 "CouchBase:groupId8.groupId" "|CouchBase:ThrowP1|CouchBase:transform5|CouchBase:ThrowP1Shape.instObjGroups.objectGroups[0].objectGroupId" 
 		""
-		3 "CouchBase:groupId22.message" ":initialShadingGroup.groupNodes" "-na"
-		3 "CouchBase:groupParts2.outputGeometry" "CouchBase:transformGeometry1.inputGeometry" 
+		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:ThrowP1|CouchBase:transform5|CouchBase:ThrowP1Shape.instObjGroups.objectGroups[0].objectGrpColor" 
 		""
-		3 "CouchBase:groupId19.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "|CouchBase:ThrowP1|CouchBase:transform5|CouchBase:ThrowP1Shape.compInstObjGroups.compObjectGroups[1]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId9.groupId" "|CouchBase:ThrowP1|CouchBase:transform5|CouchBase:ThrowP1Shape.compInstObjGroups.compObjectGroups[1].compObjectGroupId" 
+		""
+		3 "CouchBase:groupId23.groupId" "CouchBase:groupParts1.groupId" ""
+		3 "CouchBase:polyUnite1.output" "CouchBase:groupParts1.inputGeometry" ""
+		3 "CouchBase:groupId12.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "CouchBase:groupId17.message" ":initialShadingGroup.groupNodes" "-na"
 		3 "CouchBase:groupId24.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "CouchBase:groupId10.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.instObjGroups.objectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId21.groupId" "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.instObjGroups.objectGroups[0].objectGroupId" 
+		""
+		3 ":initialShadingGroup.memberWireframeColor" "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.instObjGroups.objectGroups[0].objectGrpColor" 
+		""
+		3 "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.compInstObjGroups.compObjectGroups[0]" 
+		":initialShadingGroup.dagSetMembers" "-na"
+		3 "CouchBase:groupId22.groupId" "|CouchBase:Pillow2|CouchBase:transform2|CouchBase:PillowShape2.compInstObjGroups.compObjectGroups[0].compObjectGroupId" 
+		""
 		3 "CouchBase:groupId13.groupId" "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.instObjGroups.objectGroups[2].objectGroupId" 
 		""
 		3 "CouchBase:lambert1SG.memberWireframeColor" "|CouchBase:CouchTop|CouchBase:transform8|CouchBase:CouchTopShape.instObjGroups.objectGroups[2].objectGrpColor" 
@@ -531163,9 +531235,9 @@ createNode reference -n "CouchBaseRN";
 		3 "CouchBase:groupParts1.outputGeometry" "CouchBase:groupParts2.inputGeometry" 
 		""
 		3 "CouchBase:groupId24.groupId" "CouchBase:groupParts2.groupId" ""
-		3 "CouchBase:groupId12.message" ":initialShadingGroup.groupNodes" "-na"
+		3 "CouchBase:groupId11.message" ":initialShadingGroup.groupNodes" "-na"
 		5 3 "CouchBaseRN" "CouchBase:lambert1SG.memberWireframeColor" "CouchBaseRN.placeHolderList[1]" 
-		"CouchBase:CouchBaseShape.iog.og[2].gco"
+		"CouchBase:CouchTop1Shape.iog.og[0].gco"
 		5 4 "CouchBaseRN" "CouchBase:lambert1SG.dagSetMembers" "CouchBaseRN.placeHolderList[2]" 
 		""
 		5 4 "CouchBaseRN" "CouchBase:lambert1SG.dagSetMembers" "CouchBaseRN.placeHolderList[3]" 
@@ -531548,7 +531620,9 @@ createNode materialInfo -n "materialInfo30";
 createNode aiOptions -s -n "defaultArnoldRenderOptions";
 	rename -uid "16063F31-43CA-C547-987F-2EA9362E075A";
 	addAttr -ci true -sn "ARV_options" -ln "ARV_options" -dt "string";
+	setAttr ".AA_samples" 6;
 	setAttr ".version" -type "string" "5.6.2";
+	setAttr ".ARV_options" -type "string" "Test Resolution=100%;Color Management.Gamma=1;Color Management.Exposure=0;Background.BG=BG Color;Background.Color=0 0 0;Background.Image=;Background.Scale=1 1;Background.Offset=0 0;Background.Apply Color Management=1;Foreground.Enable FG=0;Foreground.Image=;Foreground.Scale=1 1;Foreground.Offset=0 0;Foreground.Apply Color Management=1;Interactive.FPS=16";
 createNode aiAOVFilter -s -n "defaultArnoldFilter";
 	rename -uid "69DBC0EC-4D77-ADE1-3726-69901DB5D445";
 	setAttr ".ai_translator" -type "string" "gaussian";
@@ -531636,15 +531710,6 @@ createNode groupId -n "groupId569";
 	setAttr ".ihi" 0;
 createNode groupId -n "groupId570";
 	rename -uid "AAAD5456-4A13-E426-9C50-F9B99F36001E";
-	setAttr ".ihi" 0;
-createNode groupId -n "groupId571";
-	rename -uid "DAA09B06-4BB1-6248-94BD-2CA8CD2081B7";
-	setAttr ".ihi" 0;
-createNode groupId -n "groupId572";
-	rename -uid "C5003BB0-40C0-9CAA-235D-6791E83596C5";
-	setAttr ".ihi" 0;
-createNode groupId -n "groupId573";
-	rename -uid "3DBC2D3B-4915-A209-FC27-DC825E5D783D";
 	setAttr ".ihi" 0;
 createNode polyPlanarProj -n "polyPlanarProj1";
 	rename -uid "2EFA5C7C-408F-2B44-180D-38AA550BD627";
@@ -532085,6 +532150,15 @@ createNode groupParts -n "groupParts19";
 createNode groupId -n "groupId592";
 	rename -uid "21B9226A-4E6B-44B0-A672-8EAF089F3861";
 	setAttr ".ihi" 0;
+createNode groupId -n "groupId573";
+	rename -uid "3DBC2D3B-4915-A209-FC27-DC825E5D783D";
+	setAttr ".ihi" 0;
+createNode groupId -n "groupId571";
+	rename -uid "DAA09B06-4BB1-6248-94BD-2CA8CD2081B7";
+	setAttr ".ihi" 0;
+createNode groupId -n "groupId572";
+	rename -uid "C5003BB0-40C0-9CAA-235D-6791E83596C5";
+	setAttr ".ihi" 0;
 select -ne :time1;
 	setAttr ".o" 69;
 	setAttr ".unw" 69;
@@ -532107,6 +532181,7 @@ select -ne :defaultRenderUtilityList1;
 select -ne :defaultRenderingList1;
 	setAttr -s 2 ".r";
 select -ne :lightList1;
+	setAttr -s 5 ".l";
 select -ne :defaultTextureList1;
 	setAttr -s 13 ".tx";
 select -ne :lambert1;
@@ -532125,10 +532200,13 @@ select -ne :initialParticleSE;
 select -ne :defaultRenderGlobals;
 	addAttr -ci true -h true -sn "dss" -ln "defaultSurfaceShader" -dt "string";
 	setAttr ".ren" -type "string" "arnold";
+	setAttr ".outf" 51;
+	setAttr ".imfkey" -type "string" "exr";
 	setAttr ".dss" -type "string" "openPBR_shader1";
 select -ne :defaultResolution;
 	setAttr ".pa" 1;
 select -ne :defaultLightSet;
+	setAttr -s 5 ".dsm";
 	setAttr ".mwc" 0;
 select -ne :defaultColorMgtGlobals;
 	setAttr ".cfe" yes;
@@ -532941,6 +533019,10 @@ connectAttr "place2dTexture11.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "place2dTexture12.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "defaultRenderLayer.msg" ":defaultRenderingList1.r" -na;
 connectAttr "aiSkyDomeLightShape1.ltd" ":lightList1.l" -na;
+connectAttr "directionalLightShape1.ltd" ":lightList1.l" -na;
+connectAttr "aiAreaLightShape1.ltd" ":lightList1.l" -na;
+connectAttr "Evening_LightShape.ltd" ":lightList1.l" -na;
+connectAttr "aiAreaLightShape2.ltd" ":lightList1.l" -na;
 connectAttr "file1.msg" ":defaultTextureList1.tx" -na;
 connectAttr "file2.msg" ":defaultTextureList1.tx" -na;
 connectAttr "file3.msg" ":defaultTextureList1.tx" -na;
@@ -532970,4 +533052,8 @@ connectAttr "groupId208.msg" ":initialShadingGroup.gn" -na;
 connectAttr "groupId521.msg" ":initialShadingGroup.gn" -na;
 connectAttr "groupId562.msg" ":initialShadingGroup.gn" -na;
 connectAttr "aiSkyDomeLight1.iog" ":defaultLightSet.dsm" -na;
+connectAttr "directionalLight1.iog" ":defaultLightSet.dsm" -na;
+connectAttr "aiAreaLight1.iog" ":defaultLightSet.dsm" -na;
+connectAttr "Evening_Light.iog" ":defaultLightSet.dsm" -na;
+connectAttr "aiAreaLight2.iog" ":defaultLightSet.dsm" -na;
 // End of Room Replication_UV2.ma
